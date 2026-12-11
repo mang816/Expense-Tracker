@@ -4,16 +4,20 @@ on:
   push:
     branches:
       - main
-      - develop
   pull_request:
     branches:
       - main
-      - develop
 
 jobs:
   build:
     name: Backend - Build & Test
     runs-on: ubuntu-latest
+
+    # THIS IS THE CRITICAL FIX:
+    # It tells the runner to go into your specific folder before running commands
+    defaults:
+      run:
+        working-directory: Expense-Tracker-main
 
     steps:
       - name: Checkout repository
