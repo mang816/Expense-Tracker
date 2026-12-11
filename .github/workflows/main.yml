@@ -2,19 +2,15 @@ name: Java CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
   pull_request:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   build:
     name: Backend - Build & Test
     runs-on: ubuntu-latest
 
-    # THIS IS THE CRITICAL FIX:
-    # It tells the runner to go into your specific folder before running commands
     defaults:
       run:
         working-directory: Expense-Tracker-main
@@ -29,6 +25,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          # This is the critical fix: tell the action exactly where to find pom.xml
+          cache-dependency-path: 'Expense-Tracker-main/pom.xml'
 
       - name: Build and test backend
         run: mvn -B clean verify
